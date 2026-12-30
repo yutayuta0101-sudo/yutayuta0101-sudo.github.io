@@ -3,13 +3,38 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ゲーム置き場</title>
 <style>
-body{margin:0;min-height:100vh;background:#0b1026;color:#fff;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;box-sizing:border-box}
-h1{font-size:28px;margin:0 0 8px;letter-spacing:.1em}
-a{display:block;width:min(360px,100%);padding:28px 20px;border:3px solid #d4af37;border-radius:16px;background:#151b3d;color:#fff;text-decoration:none;text-align:center;box-sizing:border-box}
-a b{font-size:24px;display:block;margin-bottom:8px}
-a span{opacity:.85;font-size:14px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:Georgia,'Hiragino Mincho ProN',serif;overflow:hidden}
+.stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#1a2340 0%,#05070f 70%)}
+.fade{animation:fade 1.2s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.zoom{animation:zoom 3s ease both}
+@keyframes zoom{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.shield{font-size:72px;filter:drop-shadow(0 0 18px #d4af37)}
+h1{font-size:30px;letter-spacing:.35em;margin:16px 0;color:#e8c766}
+p{line-height:2;font-size:15px;max-width:340px}
+.small{font-size:12px;opacity:.7;letter-spacing:.2em}
+.menu a{display:block;width:min(360px,92vw);padding:24px 18px;margin:14px 0;border:2px solid #d4af37;background:rgba(10,14,32,.85);color:#fff;text-decoration:none}
+.menu b{font-size:24px;display:block;letter-spacing:.15em}
+.menu span{font-size:13px;opacity:.85}
+#skip{position:fixed;right:16px;bottom:16px;background:none;border:1px solid #888;color:#ccc;padding:8px 14px;font-size:13px;z-index:9}
+.hidden{display:none!important}
+.door{font-size:90px;animation:door 2.5s ease both}
+@keyframes door{from{transform:scale(.6);opacity:0}50%{opacity:1}to{transform:scale(1.6);opacity:0}}
 </style></head><body>
-<h1>ゲーム置き場</h1>
+<div class="stage" id="s1"><div class="fade"><div class="shield">🛡️</div><h1>ご確認ください</h1><p>このディスクには、2つの冒険が収録されています。<br>再生の前に、しばらくお待ちください。</p><p class="small">PLEASE WAIT</p></div></div>
+<div class="stage hidden" id="s2"><div class="zoom"><div style="font-size:64px">🗼</div><h1>塔が、呼んでいる</h1><p>モンスターをレンタルし、頂きを目指せ。</p></div></div>
+<div class="stage hidden" id="s3"><div class="zoom"><div style="font-size:64px">⚔️</div><h1>決闘の、幕が開く</h1><p>全540種。友達との対人戦も収録。</p></div></div>
+<div class="stage hidden" id="s4"><div class="door">🚪</div></div>
+<div class="stage hidden menu" id="menu"><div class="fade"><p class="small">MAIN MENU</p><h1>ゲーム置き場</h1>
 <a href="/fukami-inspire/"><b>フカミインスパイア</b><span>モンスターをレンタルして塔を登る</span></a>
 <a href="/ketto-card/"><b>決闘カード</b><span>DM-01〜07 全540種・対人戦あり</span></a>
-</body></html>
+<p class="small">この画面は演出です</p></div></div>
+<button id="skip">スキップ ▶▶</button>
+<script>
+const seq=[['s1',2600],['s2',2600],['s3',2600],['s4',2200]];
+let i=0,timer;
+function show(id){document.querySelectorAll('.stage').forEach(e=>e.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function next(){if(i>=seq.length){show('menu');document.getElementById('skip').classList.add('hidden');return}show(seq[i][0]);timer=setTimeout(()=>{i++;next()},seq[i][1])}
+document.getElementById('skip').onclick=()=>{clearTimeout(timer);i=seq.length;next()};
+next();
+</script></body></html>

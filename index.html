@@ -22,9 +22,9 @@ a.card{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#111
 .badge{position:absolute;top:12px;right:12px;background:#fff;color:#00a878;border-radius:12px;padding:6px 14px;font-weight:900}
 .badge.hot{color:#ff5a00}
 .meta{padding:12px 16px}
-.meta b{font-size:26px;display:block}
+.meta b{font-size:clamp(22px,6vw,26px);white-space:nowrap;display:block}
 .meta small{letter-spacing:.18em;color:#888;font-weight:800}
-.meta p{margin:6px 0;color:#444}
+.meta p{margin:6px 0;color:#444;font-size:14px;line-height:1.4}
 .row{display:flex;justify-content:space-between;align-items:center}
 .play{background:#00b386;color:#fff;font-weight:900;border-radius:999px;padding:12px 28px;animation:glow 1.6s ease-in-out infinite}@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(0,179,134,.45)}50%{box-shadow:0 0 22px 6px rgba(0,179,134,.65)}}
 .info{background:#eefaf5;border-radius:14px;padding:12px 16px;color:#245;font-size:14px}

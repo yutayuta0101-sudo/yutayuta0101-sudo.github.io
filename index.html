@@ -15,7 +15,7 @@ h1 small{display:block;font-size:13px;letter-spacing:.55em;font-weight:800}
 .sec{display:flex;justify-content:space-between;align-items:center}
 .sec b{font-size:20px;border-left:5px solid #00c48c;padding-left:10px}
 .sec span{color:#777;font-size:13px}
-a.card{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#111;border:3px solid #00b386;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.07);min-height:0}
+a.card{flex:1;animation:rise .7s ease both;display:flex;flex-direction:column;text-decoration:none;color:#111;border:3px solid #00b386;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.07);min-height:0}
 .thumb{position:relative;height:clamp(150px,24dvh,230px);background:#111}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .chip{position:absolute;top:12px;left:12px;background:#fff;border-radius:999px;padding:6px 14px;font-weight:900;font-size:13px}
@@ -28,7 +28,7 @@ a.card{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#111
 .row{display:flex;justify-content:space-between;align-items:center}
 .play{background:#00b386;color:#fff;font-weight:900;border-radius:999px;padding:12px 28px;animation:glow 1.6s ease-in-out infinite}@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(0,179,134,.45)}50%{box-shadow:0 0 22px 6px rgba(0,179,134,.65)}}
 .info{background:#eefaf5;border-radius:14px;padding:12px 16px;color:#245;font-size:14px}
-</style></head><body><main>
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}a.card:nth-of-type(2){animation-delay:.15s}</style></head><body><main>
 <div class="head"><img class="logo" src="logo.webp" alt=""><h1>FKM<small>GAMES</small></h1></div>
 <div class="tagline"><span><b>|</b> Free Kingdom Makers</span><span class="pill">PORTAL</span></div>
 <div class="sec"><b>おすすめゲーム</b></div>
